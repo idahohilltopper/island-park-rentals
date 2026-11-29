@@ -54,5 +54,9 @@
   "/yellowstone-west-entrance-from-island-park/": {
     "img": "/images/sized/places/yellowstone-sign-brown-640.jpg",
     "alt": "The brown wooden Yellowstone National Park entrance sign with the National Park Service arrowhead and log posts, with golden hills and mountains behind"
+  },
+  "/island-park-snow-report/": {
+    "img": "/images/sized/places/snowy-peak-valley-cabin-640.jpg",
+    "alt": "A snow-covered mountain peak above a frozen valley with a log home and outbuildings in winter"
   }
 }
