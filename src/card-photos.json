@@ -58,5 +58,9 @@
   "/island-park-snow-report/": {
     "img": "/images/sized/places/snowy-peak-valley-cabin-640.jpg",
     "alt": "A snow-covered mountain peak above a frozen valley with a log home and outbuildings in winter"
+  },
+  "/island-park-cabin-large-groups-families/": {
+    "img": "/images/cabins/twincrest-lodge/sm/01-exterior-lodge-summer-sunset.jpg",
+    "alt": "Twincrest Lodge in Island Park, Idaho at sunset, a large timber lodge with a green metal roof and wraparound deck"
   }
 }
