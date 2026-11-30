@@ -474,31 +474,6 @@
    }
   ]
  },
- "/images/places/kids-fishing-pond.jpg": {
-  "w": 1800,
-  "variants": [
-   {
-    "src": "/images/sized/places/kids-fishing-pond-640.jpg",
-    "w": 640
-   },
-   {
-    "src": "/images/sized/places/kids-fishing-pond-800.jpg",
-    "w": 800
-   },
-   {
-    "src": "/images/sized/places/kids-fishing-pond-1100.jpg",
-    "w": 1100
-   },
-   {
-    "src": "/images/sized/places/kids-fishing-pond-1400.jpg",
-    "w": 1400
-   },
-   {
-    "src": "/images/sized/places/kids-fishing-pond-2400.jpg",
-    "w": 2400
-   }
-  ]
- },
  "/images/places/lakeside-lodge-steak.jpg": {
   "w": 1000,
   "variants": [
@@ -1049,6 +1024,31 @@
    },
    {
     "src": "/images/sized/places/trout-in-net-2400.jpg",
+    "w": 2400
+   }
+  ]
+ },
+ "/images/places/twincrest-lodge-wide.jpg": {
+  "w": 1440,
+  "variants": [
+   {
+    "src": "/images/sized/places/twincrest-lodge-wide-640.jpg",
+    "w": 640
+   },
+   {
+    "src": "/images/sized/places/twincrest-lodge-wide-800.jpg",
+    "w": 800
+   },
+   {
+    "src": "/images/sized/places/twincrest-lodge-wide-1100.jpg",
+    "w": 1100
+   },
+   {
+    "src": "/images/sized/places/twincrest-lodge-wide-1800.jpg",
+    "w": 1800
+   },
+   {
+    "src": "/images/sized/places/twincrest-lodge-wide-2400.jpg",
     "w": 2400
    }
   ]
