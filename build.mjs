@@ -119,7 +119,7 @@ const cabinFeatureCards = () =>
 const FILTER_MIN = 3; // the filter bar appears once there are this many cabins
 const featOf = (k) => ({
   hot: k.hotTub ?? (k.amenities || []).some((a) => /hot tub/i.test(a)),
-  pets: !!k.petsAllowed,
+  pets: k.petsAllowed === true,
   trailer: !!k.trailerParking,
 });
 const gridCard = (c) => {
@@ -146,7 +146,7 @@ const cabinTable = () => {
   if (cabins.length < 2) return "";
   const yn = (b) => (b ? "Yes" : "No");
   const row = (label, fn) => `<tr><th scope="row">${label}</th>${cabins.map((c) => `<td>${fn(c.cabin, featOf(c.cabin))}</td>`).join("")}</tr>`;
-  return `<h2 id="compare" style="margin-top:2em">Compare our cabins</h2><div class="tablewrap"><table class="cmp"><thead><tr><th></th>${cabins.map((c) => `<th><a href="${c.path}">${esc(c.cabin.name)}</a></th>`).join("")}</tr></thead><tbody>${row("Sleeps", (k) => k.guests)}${row("Bedrooms", (k) => k.bedrooms)}${row("Bathrooms", (k) => k.bathrooms)}${row("Pets welcome", (k, f) => yn(f.pets))}${row("Private hot tub", (k, f) => yn(f.hot))}${row("Trailer parking", (k, f) => yn(f.trailer))}${row("Guest rating", (k) => (k.rating ? `${k.rating} (${k.reviewCount})` : "New"))}</tbody></table></div>`;
+  return `<h2 id="compare" style="margin-top:2em">Compare our cabins</h2><div class="tablewrap"><table class="cmp"><thead><tr><th></th>${cabins.map((c) => `<th><a href="${c.path}">${esc(c.cabin.name)}</a></th>`).join("")}</tr></thead><tbody>${row("Sleeps", (k) => k.guests)}${row("Bedrooms", (k) => k.bedrooms)}${row("Bathrooms", (k) => k.bathrooms)}${row("Pets welcome", (k, f) => (typeof k.petsAllowed === "boolean" ? yn(f.pets) : "Ask on Airbnb"))}${row("Private hot tub", (k, f) => yn(f.hot))}${row("Trailer parking", (k, f) => yn(f.trailer))}${row("Guest rating", (k) => (k.rating ? `${k.rating} (${k.reviewCount})` : "New"))}</tbody></table></div>`;
 };
 const otherCabins = (p) => {
   const others = cabins.filter((c) => c.path !== p.path);
@@ -163,12 +163,12 @@ const factsHtml = () => {
   const stars = reviews ? `<li>&#9733; ${avg} (${reviews} reviews)</li>` : "";
   if (ks.length === 1) return `<li><b>Island Park, Idaho</b></li><li>Near Yellowstone's West Entrance</li><li>Booked securely on Airbnb</li>${stars}`;
   const gs = ks.map((k) => k.guests), pets = ks.filter((k) => featOf(k).pets).length;
-  return `<li><b>${ks.length} cabins</b></li><li>Sleeps ${Math.min(...gs)} to ${Math.max(...gs)}</li>${pets ? `<li>${pets === ks.length ? "All pet friendly" : pets + " pet friendly"}</li>` : ""}${stars}`;
+  return `<li><b>${ks.length} cabins</b></li><li>Sleeps ${Math.min(...gs)} to ${Math.max(...gs)}</li>${pets && ks.every((k) => typeof k.petsAllowed === "boolean") ? `<li>${pets === ks.length ? "All pet friendly" : pets + " pet friendly"}</li>` : ""}${stars}`;
 };
 const heroLead = () => {
   if (cabins.length <= 1) return "Cabin rentals in the forests of Island Park, Idaho, a short drive from Yellowstone's West Entrance.";
   const gs = cabins.map((c) => c.cabin.guests);
-  return `Island Park cabins that sleep ${Math.min(...gs)} to ${Math.max(...gs)}, with hot tubs, pets welcome at many, and a short drive to Yellowstone's West Entrance.`;
+  return `Island Park cabins that sleep ${Math.min(...gs)} to ${Math.max(...gs)}, with hot tubs and a short drive to Yellowstone's West Entrance.`;
 };
 const featureTitle = () => `At the ${cabins[0].cabin.name}`;
 const heroChips = () => {
@@ -260,7 +260,7 @@ function schemaFor(p) {
         ...(k.beds ? { bed: k.beds.map(([type, n]) => ({ "@type": "BedDetails", numberOfBeds: n, typeOfBed: type })) } : {}),
         numberOfBedrooms: k.bedrooms,
         numberOfBathroomsTotal: k.bathrooms,
-        petsAllowed: !!k.petsAllowed,
+        ...(typeof k.petsAllowed === "boolean" ? { petsAllowed: k.petsAllowed } : {}),
         amenityFeature: (k.amenities || []).map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
       },
       sameAs: [k.airbnb],
