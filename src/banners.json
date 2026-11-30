@@ -270,5 +270,10 @@
     "img": "/images/places/snowmobile-aurora.jpg",
     "alt": "A line of snowmobiles riding up a groomed snow trail at night under green northern lights",
     "pos": "center 52%"
+  },
+  "/twincrest-lodge/": {
+    "img": "/images/places/twincrest-lodge-side.jpg",
+    "alt": "Twincrest Lodge in Island Park, Idaho at sunset, with a green metal roof, tall front windows and a wraparound deck",
+    "pos": "center 22%"
   }
 }
