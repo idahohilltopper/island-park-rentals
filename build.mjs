@@ -41,7 +41,8 @@ for (const c of cabins) {
   const r = id && ratings[id];
   if (r) { c.cabin.rating = r.rating; c.cabin.reviewCount = r.reviewCount; }
 }
-if (cabins[0]?.cabin?.rating) { site.rating = cabins[0].cabin.rating; site.reviewCount = cabins[0].cabin.reviewCount; }
+const firstRated = cabins.find((c) => c.cabin.rating);
+if (firstRated) { site.rating = firstRated.cabin.rating; site.reviewCount = firstRated.cabin.reviewCount; }
 
 // ---------- gallery (auto from a cabin's photo folder) ----------
 const altFromName = (f) =>
@@ -170,7 +171,7 @@ const heroLead = () => {
   const gs = cabins.map((c) => c.cabin.guests);
   return `Island Park cabins that sleep ${Math.min(...gs)} to ${Math.max(...gs)}, with hot tubs and a short drive to Yellowstone's West Entrance.`;
 };
-const featureTitle = () => `At the ${cabins[0].cabin.name}`;
+const featureTitle = () => `At the ${(cabins.find((c) => c.path === "/whitebark-cabin/") || cabins[0]).cabin.name}`;
 const heroChips = () => {
   if (cabins.length < 2) return "";
   const ks = cabins.map((c) => c.cabin), max = Math.max(...ks.map((k) => k.guests));
