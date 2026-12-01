@@ -10,15 +10,17 @@ Rules: only say what is true. Do not offer or accept payment for a link. Do not 
 
 Where: islandparkchamber.org (look for the membership or contact page)
 
-Subject: Island Park lodging listing and membership
+Subject: Membership and lodging listing for two Island Park cabins
 
 Hello,
 
-I run Yellowstone Gateway Stays, a small cabin rental in Island Park, Idaho. Our first cabin, the Whitebark Cabin, sleeps 10, has a private hot tub and welcomes pets, and we are adding more cabins soon.
+My family has been coming to Island Park for more than 20 years, first for snowmobiling, and we now run Yellowstone Gateway Stays, a small owner-run cabin rental here. We have two cabins: the Whitebark Cabin, which sleeps 10, and Twincrest Lodge, which sleeps 18. Both have hot tubs.
 
-I would like to find out how to join the Island Park Area Chamber of Commerce and get a lodging listing. Could you tell me what membership involves, what the listing includes (for example a link to our website, photos and a description), and what it costs?
+I would like to find out how to join the Island Park Area Chamber of Commerce and get a lodging listing. Could you tell me what membership involves, what a listing includes (for example a link to our website, photos and a description), and what it costs?
 
-Our site is https://yellowstonegatewaystays.com. We also publish sourced visitor guides for the area, such as Mesa Falls, Sawtell Peak, Big Springs and where to eat in Island Park, and we link to local businesses and the Chamber's restaurant list. We would be glad to share them with visitors if that is useful.
+Our site is https://yellowstonegatewaystays.com. We also publish sourced visitor guides for the area, including Mesa Falls, Sawtell Peak, Big Springs, where to eat, a live snow report from nearby SNOTEL stations, and a list of who rents snowmobiles and side-by-sides in Island Park and West Yellowstone. We link to local businesses and the Chamber's pages, and we would be glad to have visitors find the Chamber through them.
+
+You can reach me directly at (208) 271-9415, by call or text.
 
 Thank you for your time.
 [Your name]
