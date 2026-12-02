@@ -275,5 +275,15 @@
     "img": "/images/places/twincrest-lodge-side.jpg",
     "alt": "Twincrest Lodge in Island Park, Idaho at sunset, with a green metal roof, tall front windows and a wraparound deck",
     "pos": "center 22%"
+  },
+  "/summer-in-island-park-idaho/": {
+    "img": "/images/places/summer-centennials.jpg",
+    "alt": "Summer in the Centennial Mountains near Island Park, Idaho, with a rocky peak above forested slopes and meadows under a blue sky",
+    "pos": "center 45%"
+  },
+  "/cabins-near-west-yellowstone/": {
+    "img": "/images/places/yellowstone-sign-brown.jpg",
+    "alt": "The brown wooden Yellowstone National Park entrance sign with the National Park Service arrowhead and log posts, with golden hills and mountains behind",
+    "pos": "center 0%"
   }
 }
