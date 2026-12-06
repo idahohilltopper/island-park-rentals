@@ -285,5 +285,10 @@
     "img": "/images/places/yellowstone-sign-brown.jpg",
     "alt": "The brown wooden Yellowstone National Park entrance sign with the National Park Service arrowhead and log posts, with golden hills and mountains behind",
     "pos": "center 0%"
+  },
+  "/island-park-to-old-faithful/": {
+    "img": "/images/places/grizzly-bear.jpg",
+    "alt": "A grizzly bear walking toward the camera",
+    "pos": "center 35%"
   }
 }
