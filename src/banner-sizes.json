@@ -599,31 +599,6 @@
    }
   ]
  },
- "/images/places/milky-way-peak.jpg": {
-  "w": 1800,
-  "variants": [
-   {
-    "src": "/images/sized/places/milky-way-peak-640.jpg",
-    "w": 640
-   },
-   {
-    "src": "/images/sized/places/milky-way-peak-800.jpg",
-    "w": 800
-   },
-   {
-    "src": "/images/sized/places/milky-way-peak-1100.jpg",
-    "w": 1100
-   },
-   {
-    "src": "/images/sized/places/milky-way-peak-1400.jpg",
-    "w": 1400
-   },
-   {
-    "src": "/images/sized/places/milky-way-peak-2400.jpg",
-    "w": 2400
-   }
-  ]
- },
  "/images/places/mount-jefferson.jpg": {
   "w": 1000,
   "variants": [
@@ -849,35 +824,6 @@
    }
   ]
  },
- "/images/places/sawtell-summit-alpenglow.jpg": {
-  "w": 2016,
-  "variants": [
-   {
-    "src": "/images/sized/places/sawtell-summit-alpenglow-640.jpg",
-    "w": 640
-   },
-   {
-    "src": "/images/sized/places/sawtell-summit-alpenglow-800.jpg",
-    "w": 800
-   },
-   {
-    "src": "/images/sized/places/sawtell-summit-alpenglow-1100.jpg",
-    "w": 1100
-   },
-   {
-    "src": "/images/sized/places/sawtell-summit-alpenglow-1400.jpg",
-    "w": 1400
-   },
-   {
-    "src": "/images/sized/places/sawtell-summit-alpenglow-1800.jpg",
-    "w": 1800
-   },
-   {
-    "src": "/images/sized/places/sawtell-summit-alpenglow-2400.jpg",
-    "w": 2400
-   }
-  ]
- },
  "/images/places/snowmobile-aurora.jpg": {
   "w": 2000,
   "variants": [
@@ -957,6 +903,35 @@
    }
   ]
  },
+ "/images/places/snowy-peak-framed-by-spruce.jpg": {
+  "w": 2016,
+  "variants": [
+   {
+    "src": "/images/sized/places/snowy-peak-framed-by-spruce-640.jpg",
+    "w": 640
+   },
+   {
+    "src": "/images/sized/places/snowy-peak-framed-by-spruce-800.jpg",
+    "w": 800
+   },
+   {
+    "src": "/images/sized/places/snowy-peak-framed-by-spruce-1100.jpg",
+    "w": 1100
+   },
+   {
+    "src": "/images/sized/places/snowy-peak-framed-by-spruce-1400.jpg",
+    "w": 1400
+   },
+   {
+    "src": "/images/sized/places/snowy-peak-framed-by-spruce-1800.jpg",
+    "w": 1800
+   },
+   {
+    "src": "/images/sized/places/snowy-peak-framed-by-spruce-2400.jpg",
+    "w": 2400
+   }
+  ]
+ },
  "/images/places/snowy-peak-valley-cabin.jpg": {
   "w": 2000,
   "variants": [
@@ -979,6 +954,31 @@
    {
     "src": "/images/sized/places/snowy-peak-valley-cabin-2400.jpg",
     "w": 2400
+   }
+  ]
+ },
+ "/images/places/snowy-ridge-storm-clouds.jpg": {
+  "w": 2400,
+  "variants": [
+   {
+    "src": "/images/sized/places/snowy-ridge-storm-clouds-640.jpg",
+    "w": 640
+   },
+   {
+    "src": "/images/sized/places/snowy-ridge-storm-clouds-800.jpg",
+    "w": 800
+   },
+   {
+    "src": "/images/sized/places/snowy-ridge-storm-clouds-1100.jpg",
+    "w": 1100
+   },
+   {
+    "src": "/images/sized/places/snowy-ridge-storm-clouds-1400.jpg",
+    "w": 1400
+   },
+   {
+    "src": "/images/sized/places/snowy-ridge-storm-clouds-1800.jpg",
+    "w": 1800
    }
   ]
  },

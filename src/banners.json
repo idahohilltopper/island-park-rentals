@@ -71,9 +71,9 @@
     "pos": "center 60%"
   },
   "/island-park-weather/": {
-    "img": "/images/places/milky-way-peak.jpg",
-    "alt": "The Milky Way over a mountain peak at night",
-    "pos": "center 40%"
+    "img": "/images/places/snowy-ridge-storm-clouds.jpg",
+    "alt": "Snow-covered mountain ridge under heavy storm clouds above a frozen meadow in Island Park, Idaho",
+    "pos": "center 55%"
   },
   "/yellowstone-west-entrance-from-island-park/": {
     "img": "/images/places/grizzly-bear.jpg",
@@ -86,9 +86,9 @@
     "pos": "center 60%"
   },
   "/island-park-winter/": {
-    "img": "/images/places/snowy-tetons-dawn.jpg",
-    "alt": "Snow-covered mountains at dawn above a frozen white valley and dark evergreens",
-    "pos": "center 30%"
+    "img": "/images/places/snowy-peak-framed-by-spruce.jpg",
+    "alt": "Snow-covered peak framed by snowy spruce branches under a gray winter sky in Island Park, Idaho",
+    "pos": "center 45%"
   },
   "/island-park-snowmobiling/": {
     "img": "/images/places/winter-centennials.jpg",
