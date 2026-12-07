@@ -66,5 +66,9 @@
   "/island-park-to-old-faithful/": {
     "img": "/images/sized/places/yellowstone-sign-brown-640.jpg",
     "alt": "The brown wooden Yellowstone National Park entrance sign with the National Park Service arrowhead and log posts, with golden hills and mountains behind"
+  },
+  "/island-park-idaho-elevation/": {
+    "img": "/images/sized/places/sawtell-summit-alpenglow-640.jpg",
+    "alt": "Snow-covered summit with a radar dome glowing orange in winter alpenglow"
   }
 }
