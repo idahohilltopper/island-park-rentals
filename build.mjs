@@ -452,6 +452,75 @@ function withBanner(p, inner) {
 // Run locally, the build updates it (commit it with the change). On Netlify it is read-only, so unchanged pages keep their date.
 const lmFile = "src/lastmod.json";
 const lmOld = existsSync(lmFile) ? JSON.parse(readFileSync(lmFile, "utf8")) : {};
+
+// ---------- prerender SNOTEL readings so search engines see numbers, not "Loading…" (browser JS still refreshes them) ----------
+const snowCache = {};
+async function snowRows(id) {
+  if (id in snowCache) return snowCache[id];
+  let rows = [];
+  try {
+    const url = `https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customSingleStationReport/hourly/${id}%7Cid=%22%22%7Cname/-167,0/WTEQ::value,SNWD::value,PREC::value,TOBS::value`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    if (r.ok) {
+      for (const l of (await r.text()).split("\n")) {
+        if (!l || l[0] === "#" || l.startsWith("Date")) continue;
+        const q = l.split(",");
+        if (q.length < 5) continue;
+        const n = (v) => (v === "" ? null : parseFloat(v));
+        rows.push({ d: q[0], swe: n(q[1]), sd: n(q[2]), pr: n(q[3]), t: n(q[4]) });
+      }
+    }
+  } catch {}
+  return (snowCache[id] = rows);
+}
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtStamp = (s) => { const m = s.match(/^(\d+)-(\d+)-(\d+) (\d+):(\d+)/); if (!m) return s; let h = +m[4]; const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return `${MON[+m[2] - 1]} ${+m[3]}, ${h}:${m[5]} ${ap} PST`; };
+const lastIdx = (rows, k) => { for (let i = rows.length - 1; i >= 0; i--) if (rows[i][k] !== null) return i; return -1; };
+const chgOf = (rows, i, back) => { const j = i - back; if (j < 0 || rows[j].sd === null) return null; return Math.round((rows[i].sd - rows[j].sd) * 10) / 10; };
+const signOf = (v) => (v === null ? "n/a" : (v > 0 ? "+" : "") + v + '"');
+async function prerenderSnow(html) {
+  html = await replaceAsync(html, /<div id="snotel" data-id="([^"]+)"><p>Loading&hellip;<\/p><\/div>/, async (m, id) => {
+    const rows = await snowRows(id);
+    const i = lastIdx(rows, "sd");
+    if (i < 0) return m;
+    const r = rows[i];
+    let h = `<div id="snotel" data-id="${id}"><p style="font-size:.9rem;color:var(--mute);margin:0">Latest reading: ${fmtStamp(r.d)}</p>`;
+    h += `<p style="font-size:2.2rem;font-weight:700;margin:.1em 0">${r.sd}" <span style="font-size:1rem;font-weight:400">snow depth</span></p><ul>`;
+    h += `<li>Change in the last 24 hours: ${signOf(chgOf(rows, i, 24))}</li><li>Change in the last 7 days: ${signOf(chgOf(rows, i, 166))}</li>`;
+    if (r.swe !== null) h += `<li>Snow water equivalent: ${r.swe}"</li>`;
+    if (r.pr !== null) h += `<li>Precipitation accumulation: ${r.pr}"</li>`;
+    if (r.t !== null) h += `<li>Air temperature: ${r.t}&deg;F</li>`;
+    return h + "</ul></div>";
+  });
+  const cards = html.match(/<div id="snow-cards" class="grid">(?:<div class="card"><h3>[^<]*<\/h3><p>Loading&hellip;<\/p><\/div>)+<\/div>/);
+  const sts = html.match(/var ST=(\[[^\n]*?\]);/);
+  if (cards && sts) {
+    try {
+      const ST = Function(`return ${sts[1].replace(/([{,])(id|name|ft):/g, '$1"$2":')}`)();
+      let out = "";
+      for (const st of ST) {
+        const rows = await snowRows(st.id);
+        const i = lastIdx(rows, "sd");
+        if (i < 0) { out += `<div class="card"><h3>${st.name}</h3><p>Loading&hellip;</p></div>`; continue; }
+        const r = rows[i], si = lastIdx(rows, "swe");
+        out += `<div class="card"><h3>${st.name}</h3><p style="margin:.2em 0;font-size:.9rem;color:var(--mute)">${st.ft} &middot; ${fmtStamp(r.d)}</p>`;
+        out += `<p style="font-size:1.6rem;font-weight:700;margin:.2em 0">${r.sd}" <span style="font-size:.9rem;font-weight:400">snow depth</span></p><ul style="margin:.4em 0;padding-left:1.1em">`;
+        out += `<li>Last 24 hours: ${signOf(chgOf(rows, i, 24))}</li><li>Last 7 days: ${signOf(chgOf(rows, i, 166))}</li>`;
+        if (si >= 0) out += `<li>Snow water equivalent: ${rows[si].swe}"</li>`;
+        if (r.t !== null) out += `<li>Air temperature: ${r.t}&deg;F</li>`;
+        out += "</ul></div>";
+      }
+      html = html.replace(cards[0], `<div id="snow-cards" class="grid">${out}</div>`);
+    } catch {}
+  }
+  return html;
+}
+async function replaceAsync(str, re, fn) {
+  const m = str.match(re);
+  if (!m) return str;
+  return str.replace(re, await fn(...m));
+}
+
 const lmNew = {};
 const gitDate = (f) => { try { return execSync(`git log -1 --format=%cs -- ${f}`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim() || today; } catch { return today; } };
 for (const p of pages) {
@@ -465,7 +534,7 @@ for (const p of pages) {
   if (!p.lastmod) p.lastmod = date;
   const dir = p.path === "/" ? OUT : join(OUT, p.path);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), layout(p, inner));
+  writeFileSync(join(dir, "index.html"), await prerenderSnow(layout(p, inner)));
 }
 if (!process.env.NETLIFY && !process.env.CI) {
   const sorted = Object.fromEntries(Object.entries(lmNew).sort(([a], [b]) => a.localeCompare(b)));
