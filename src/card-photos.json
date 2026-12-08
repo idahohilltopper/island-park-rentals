@@ -78,5 +78,9 @@
   "/island-park-weather/": {
     "img": "/images/sized/places/snowy-ridge-storm-clouds-640.jpg",
     "alt": "Snow-covered mountain ridge under heavy storm clouds above a frozen meadow in Island Park, Idaho"
+  },
+  "/yellowstone-in-winter-from-island-park/": {
+    "img": "/images/sized/places/snowy-peak-framed-by-spruce-640.jpg",
+    "alt": "Snow-covered peak framed by snowy spruce branches under a gray winter sky in Island Park, Idaho"
   }
 }
