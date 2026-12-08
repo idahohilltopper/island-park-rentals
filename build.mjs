@@ -515,6 +515,56 @@ async function prerenderSnow(html) {
   }
   return html;
 }
+const fmtMT = (iso) => { const d = new Date(iso); if (isNaN(d)) return ""; return d.toLocaleString("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " MT"; };
+const nwsGet = async (u) => { const r = await fetch(u, { headers: { Accept: "application/geo+json", "User-Agent": "yellowstonegatewaystays.com site build" }, signal: AbortSignal.timeout(15000) }); if (!r.ok) throw new Error("http " + r.status); return r.json(); };
+async function prerenderWx(html) {
+  if (!html.includes('<div id="wx-now"><p>Loading&hellip;</p></div>')) return html;
+  const F = (c) => (c === null || c === undefined ? null : Math.round((c * 9) / 5 + 32));
+  const MPH = (k) => (k === null || k === undefined ? null : Math.round(k * 0.621371));
+  try {
+    for (const [id, name] of [["IPFI1", "Island Park"], ["ITD55", "Henrys Lake"], ["ITD54", "Camp Creek"]]) {
+      try {
+        const p = (await nwsGet(`https://api.weather.gov/stations/${id}/observations/latest`)).properties;
+        const t = F(p.temperature.value);
+        if (t === null) continue;
+        const w = MPH(p.windSpeed.value), g = MPH(p.windGust && p.windGust.value);
+        let h = `<div id="wx-now"><p style="font-size:.9rem;color:var(--mute);margin:0">${name} station &middot; ${fmtMT(p.timestamp)}</p><p style="font-size:2.2rem;font-weight:700;margin:.1em 0">${t}&deg;F</p><ul>`;
+        if (p.textDescription) h += `<li>${p.textDescription}</li>`;
+        if (w !== null) h += `<li>Wind: ${w} mph${g ? ` (gusts ${g} mph)` : ""}</li>`;
+        if (p.relativeHumidity && p.relativeHumidity.value !== null) h += `<li>Humidity: ${Math.round(p.relativeHumidity.value)}%</li>`;
+        html = html.replace('<div id="wx-now"><p>Loading&hellip;</p></div>', h + "</ul></div>");
+        break;
+      } catch {}
+    }
+  } catch {}
+  try {
+    const pt = await nwsGet("https://api.weather.gov/points/44.5,-111.34");
+    const fc = await nwsGet(pt.properties.forecast);
+    let h = '<div id="wx-forecast"><div class="grid">';
+    for (const p of fc.properties.periods.slice(0, 8)) h += `<div class="card"><h3>${p.name}</h3><p style="font-size:1.4rem;font-weight:700;margin:.1em 0">${p.temperature}&deg;${p.temperatureUnit}</p><p style="margin:.2em 0">${p.shortForecast}</p><p style="font-size:.85rem;color:var(--mute);margin:0">Wind ${p.windSpeed} ${p.windDirection}</p></div>`;
+    html = html.replace('<div id="wx-forecast"><p>Loading&hellip;</p></div>', h + "</div></div>");
+  } catch {}
+  try {
+    const fs = (await nwsGet("https://api.weather.gov/alerts/active?point=44.5,-111.34")).features || [];
+    const h = fs.length ? "<ul>" + fs.map((x) => `<li><strong>${x.properties.event}</strong>: ${x.properties.headline || ""}</li>`).join("") + "</ul>" : "<p>No active National Weather Service alerts for Island Park right now.</p>";
+    html = html.replace('<div id="wx-alerts"><p>Loading&hellip;</p></div>', `<div id="wx-alerts">${h}</div>`);
+  } catch {}
+  return html;
+}
+async function prerenderFlows(html) {
+  if (!html.includes('<table id="flows">')) return html;
+  try {
+    const ids = ["13042500", "13046000", "13050500"];
+    const r = await fetch("https://waterservices.usgs.gov/nwis/iv/?format=json&parameterCd=00060&siteStatus=all&sites=" + ids.join(","), { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) return html;
+    const by = {};
+    for (const ts of (await r.json()).value.timeSeries || []) { const v = ts.values[0].value; if (v.length) by[ts.sourceInfo.siteCode[0].value] = v[v.length - 1]; }
+    const names = ["Henrys Fork near Island Park (Box Canyon)", "Henrys Fork near Ashton", "Henrys Fork at St. Anthony"];
+    if (!ids.every((i) => by[i])) return html;
+    const rowsHtml = ids.map((i, k) => `<tr><td>${names[k]}</td><td>${Math.round(parseFloat(by[i].value))} cfs</td><td>${fmtMT(by[i].dateTime)}</td></tr>`).join("\n    ");
+    return html.replace(/(<table id="flows">\s*<tr><th>Gauge<\/th><th>Flow<\/th><th>As of<\/th><\/tr>)[\s\S]*?(<\/table>)/, `$1\n    ${rowsHtml}\n  $2`);
+  } catch { return html; }
+}
 async function replaceAsync(str, re, fn) {
   const m = str.match(re);
   if (!m) return str;
@@ -534,7 +584,7 @@ for (const p of pages) {
   if (!p.lastmod) p.lastmod = date;
   const dir = p.path === "/" ? OUT : join(OUT, p.path);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), await prerenderSnow(layout(p, inner)));
+  writeFileSync(join(dir, "index.html"), await prerenderFlows(await prerenderWx(await prerenderSnow(layout(p, inner)))));
 }
 if (!process.env.NETLIFY && !process.env.CI) {
   const sorted = Object.fromEntries(Object.entries(lmNew).sort(([a], [b]) => a.localeCompare(b)));
