@@ -231,6 +231,21 @@ function schemaFor(p) {
     name: site.name,
     inLanguage: "en-US",
   });
+  graph.push({
+    "@type": ["Organization", "LodgingBusiness"],
+    "@id": abs("/#org"),
+    name: site.name,
+    url: abs("/"),
+    logo: abs("/brand/logo.png"),
+    image: abs("/brand/logo.png"),
+    telephone: site.phone,
+    description: "Owner-run cabin rentals in Island Park, Idaho, a short drive from the west entrance of Yellowstone National Park. Two cabins: Whitebark Cabin (sleeps 10, pets welcome) and Twincrest Lodge (sleeps 18).",
+    address: { "@type": "PostalAddress", addressLocality: "Island Park", addressRegion: "ID", addressCountry: "US" },
+    areaServed: ["Island Park, Idaho", "Yellowstone National Park", "Henrys Fork", "West Yellowstone, Montana"],
+    knowsAbout: ["Island Park, Idaho", "Yellowstone National Park west entrance", "Henrys Fork fly fishing", "Snowmobiling in Island Park", "Island Park snow conditions"],
+    makesOffer: cabins.map((c) => ({ "@type": "Offer", itemOffered: { "@id": abs(c.path) + "#cabin" } })),
+    sameAs: cabins.map((c) => c.cabin.airbnb),
+  });
   if (p.path !== "/") {
     graph.push({
       "@type": "BreadcrumbList",
@@ -251,6 +266,7 @@ function schemaFor(p) {
       identifier: k.identifier || p.path.replace(/\W+/g, "-").replace(/^-|-$/g, ""),
       image: cabinImages(k),
       brand: { "@type": "Brand", name: site.name },
+      provider: { "@id": abs("/#org") },
       telephone: site.phone,
       address: { "@type": "PostalAddress", addressLocality: "Island Park", addressRegion: "ID", ...(k.postalCode ? { postalCode: k.postalCode } : {}), addressCountry: "US" },
       ...(k.geo ? { geo: { "@type": "GeoCoordinates", latitude: k.geo[0], longitude: k.geo[1] } } : {}),
@@ -290,8 +306,8 @@ function schemaFor(p) {
       description: p.description,
       dateModified: p.lastmod || today,
       mainEntityOfPage: url,
-      author: { "@type": "Organization", name: site.name },
-      publisher: { "@type": "Organization", name: site.name },
+      author: { "@id": abs("/#org") },
+      publisher: { "@id": abs("/#org") },
     });
   }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
@@ -664,7 +680,7 @@ ${cabins
   .join("\n")}
 
 ## Start here
-${["/rentals/", "/faq/", "/island-park-idaho/", "/about/", "/yellowstone-lodging/", "/getting-to-island-park/", "/things-to-do/", "/powersports-rentals-island-park-west-yellowstone/"]
+${["/rentals/", "/faq/", "/island-park-idaho/", "/about/", "/yellowstone-lodging/", "/island-park-hotels-vs-cabins/", "/getting-to-island-park/", "/yellowstone-west-entrance-from-island-park/", "/island-park-to-old-faithful/", "/yellowstone-in-winter-from-island-park/", "/closest-airport-to-yellowstone/", "/island-park-snow-report/", "/island-park-weather/", "/things-to-do/", "/powersports-rentals-island-park-west-yellowstone/"]
   .map((path) => pages.find((p) => p.path === path))
   .filter(Boolean)
   .map((p) => `- [${p.title}](${abs(p.path)}): ${p.description}`)
