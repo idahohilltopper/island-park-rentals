@@ -295,5 +295,10 @@
     "img": "/images/places/snowy-peak-framed-by-spruce.jpg",
     "alt": "Snow-covered peak framed by snowy spruce branches under a gray winter sky in Island Park, Idaho",
     "pos": "center 45%"
+  },
+  "/grand-prismatic-spring-from-island-park/": {
+    "img": "/images/places/grizzly-bear.jpg",
+    "alt": "A grizzly bear walking toward the camera",
+    "pos": "center 35%"
   }
 }
