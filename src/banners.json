@@ -310,5 +310,15 @@
     "img": "/images/places/grizzly-bear.jpg",
     "alt": "A grizzly bear walking toward the camera",
     "pos": "center 35%"
+  },
+  "/yellowstone-hot-springs-from-island-park/": {
+    "img": "/images/places/grizzly-bear.jpg",
+    "alt": "A grizzly bear walking toward the camera",
+    "pos": "center 35%"
+  },
+  "/yellowstone-lake-from-island-park/": {
+    "img": "/images/places/grizzly-bear.jpg",
+    "alt": "A grizzly bear walking toward the camera",
+    "pos": "center 35%"
   }
 }
